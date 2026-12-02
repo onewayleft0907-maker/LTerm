@@ -1,4 +1,4 @@
-import subprocess
+cimport subprocess
 import flet as ft
 from error_dict import translate_error
 from output_dict import add_plain_notes
@@ -94,4 +94,4 @@ def main(page: ft.Page):
     page.add(header, output_box, quick_row, ft.Row([cmd_input, send_btn]))
     add_log("🚀 Lermux 獨立版已就緒！系統輸出會自動在旁邊附上白話說明。", "#a0aec0")
 
-ft.run(main)
+ft.run(main,assets_dir="assets")
