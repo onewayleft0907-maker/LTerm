@@ -33,4 +33,3 @@ jobs:
           name: LTerm-APK
           path: build/apk/*.apk
 EOF
-echo "✅ 已儲存到 Download/build.yml！"
