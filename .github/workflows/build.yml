@@ -1,3 +1,4 @@
+cat << 'EOF' > /sdcard/Download/build.yml
 name: Build LTerm APK
 on:
   push:
@@ -32,4 +33,4 @@ jobs:
           name: LTerm-APK
           path: build/apk/*.apk
 EOF
-echo "✅ 完美版 build.yml 已存至 Download/build.yml！"
+echo "✅ 已儲存到 Download/build.yml！"
