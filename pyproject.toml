@@ -1,0 +1,8 @@
+[project]
+name = "lermux"
+version = "0.1.0"
+description = "Lermux 極簡中文終端"
+dependencies = ["flet==0.24.1"]
+
+[tool.flet.app]
+path = "."
