@@ -1,4 +1,4 @@
-# LTerm
+』# LTerm
 
 **極簡中文終端應用（Terminals that support Chinese）**
 
