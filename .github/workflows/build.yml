@@ -9,17 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-java@v4
         with:
-          python-version: '3.11'
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install Flet and Build APK
         run: |
           pip install flet==0.24.1
-          flet build apk --project lermux --product "Lermux" --org "org.lermux" --skip-flutter-doctor --no-rich-output
+          flet build apk --project lermux --product "Lermux" --org "org.lermux" --no-rich-output
       - uses: actions/upload-artifact@v4
         with:
           name: Lermux-m.APK
