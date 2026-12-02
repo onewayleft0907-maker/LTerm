@@ -19,8 +19,8 @@ jobs:
       - name: Install Flet and Build APK
         run: |
           pip install flet==0.24.1
-          flet build apk --project lermux --product "Lermux" --org "org.lermux" --no-rich-output
+          flet build apk --project lermux --product "Lermux" --org "org.lermux" --skip-flutter-doctor --no-rich-output
       - uses: actions/upload-artifact@v4
         with:
-          name: Lermux-APK
+          name: Lermux-m.APK
           path: build/apk/*.apk
