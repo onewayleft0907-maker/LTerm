@@ -1,4 +1,4 @@
-cimport subprocess
+import subprocess
 import flet as ft
 from error_dict import translate_error
 from output_dict import add_plain_notes
