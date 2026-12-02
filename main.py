@@ -94,4 +94,4 @@ def main(page: ft.Page):
     page.add(header, output_box, quick_row, ft.Row([cmd_input, send_btn]))
     add_log("🚀 Lermux 獨立版已就緒！系統輸出會自動在旁邊附上白話說明。", "#a0aec0")
 
-ft.app(target=main)
+ft.run(main)
