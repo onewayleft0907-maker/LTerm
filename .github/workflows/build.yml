@@ -1,4 +1,4 @@
-name: Build LTerm APK
+name: name: Build LTerm APK
 on:
   push:
     branches: [ main, master ]
@@ -19,15 +19,14 @@ jobs:
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
           channel: 'stable'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Install Flet and Build APK
         run: |
-          pip install flet==0.24.1
-          flet build apk --project lterm --product "LTerm" --org "org.lterm" --no-rich-output
+          pip install --upgrade flet
+          flet build apk --project lterm --product "LTerm" --org "org.lterm"
       - uses: actions/upload-artifact@v4
         with:
           name: LTerm-APK
