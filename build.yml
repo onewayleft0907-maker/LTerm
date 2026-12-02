@@ -1,0 +1,60 @@
+{
+  "name": "Build LTerm APK",
+  "on": {
+    "push": {
+      "branches": [
+        "main",
+        "master"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "jobs": {
+    "build": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "name": "Install GTK",
+          "run": "sudo apt-get update && sudo apt-get install -y libgtk-3-dev"
+        },
+        {
+          "uses": "actions/setup-java@v4",
+          "with": {
+            "distribution": "temurin",
+            "java-version": "17"
+          }
+        },
+        {
+          "name": "Accept Licenses",
+          "run": "yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true"
+        },
+        {
+          "uses": "subosito/flutter-action@v2",
+          "with": {
+            "channel": "stable"
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "name": "Build APK",
+          "run": "pip install --upgrade flet && flet build apk --project lterm --product LTerm --org org.lterm"
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "LTerm-APK",
+            "path": "build/apk/*.apk"
+          }
+        }
+      ]
+    }
+  }
+}
